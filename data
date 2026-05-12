@@ -1,0 +1,283 @@
+kind: AdaptiveDialog
+modelDescription: This topic helps students who cannot login, forgot password or need password reset for student portal, email or WiFi
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent: {}
+  actions:
+    - kind: SendActivity
+      id: sendActivity_JejZ8e
+      activity: I can help you reset your password. Let me ask you a few questions.
+
+    - kind: Question
+      id: question_kHoLjV
+      interruptionPolicy:
+        allowInterruption: true
+
+      variable: init:Topic._1Question
+      prompt: Which system do you need help with?
+      entity:
+        kind: EmbeddedEntity
+        definition:
+          kind: ClosedListEntity
+          items:
+            - id: Student portal
+              displayName: Student portal
+
+            - id: Email
+              displayName: Email
+
+            - id: Internet (WiFi)
+              displayName: Internet (WiFi)
+
+    - kind: ConditionGroup
+      id: conditionGroup_oJzHCK
+      conditions:
+        - id: conditionItem_ZGhcBL
+          condition: =Topic._1Question = 'cr108_AIasistanceforstudents.topic.PasswordReset.main.question_kHoLjV'.'Student portal'
+          actions:
+            - kind: SendActivity
+              id: sendActivity_VYFOgX
+              activity: |-
+                To reset your Student portal password:
+                1. Go to student.haaga-helia.fi 
+                2. Click "Forgot password" 
+                3. Enter your student email 
+                4. Check your email for reset link
+
+            - kind: Question
+              id: question_85FqEq
+              interruptionPolicy:
+                allowInterruption: true
+
+              variable: init:Topic.PasswordHelpful
+              prompt: Did this help you?
+              entity: BooleanPrebuiltEntity
+
+            - kind: ConditionGroup
+              id: conditionGroup_B2GQsK
+              conditions:
+                - id: conditionItem_2h36RQ
+                  condition: =Topic.PasswordHelpful = true
+                  actions:
+                    - kind: SendActivity
+                      id: sendActivity_rZuG6p
+                      activity: Great! Glad I could help!
+
+              elseActions:
+                - kind: SendActivity
+                  id: sendActivity_i7mEtR
+                  activity: |-
+                    I'm sorry the instructions didn't help. 
+                    I will create a support ticket for you now.
+
+                - kind: Question
+                  id: question_tTk455
+                  interruptionPolicy:
+                    allowInterruption: true
+
+                  alwaysPrompt: false
+                  variable: init:Topic.Name
+                  prompt: Can you write your fullname?
+                  entity: StringPrebuiltEntity
+
+                - kind: Question
+                  id: question_2SyppY
+                  interruptionPolicy:
+                    allowInterruption: true
+
+                  alwaysPrompt: false
+                  variable: init:Topic.studentEmail
+                  prompt: Can you write your email?
+                  entity: EmailPrebuiltEntity
+
+                - kind: Question
+                  id: question_cWaNL5
+                  interruptionPolicy:
+                    allowInterruption: true
+
+                  variable: init:Topic.extraQuet
+                  prompt: Describe your problem in more detail
+                  entity: StringPrebuiltEntity
+
+                - kind: InvokeFlowAction
+                  id: invokeFlowAction_a9bg8i
+                  input:
+                    binding:
+                      email: =Topic.studentEmail
+                      text: =Topic.Name
+                      text_1: =Topic.extraQuet
+
+                  output: {}
+                  flowId: a1358851-e94b-f111-bec7-7c1e5235f4a5
+
+        - id: conditionItem_y8aROY
+          condition: =Topic._1Question = 'cr108_AIasistanceforstudents.topic.PasswordReset.main.question_kHoLjV'.Email
+          actions:
+            - kind: SendActivity
+              id: sendActivity_kbUnpv
+              activity: |-
+                To reset your Email password:
+                1. Go to outlook.com
+                2. Click "Forgot password"
+                3. Enter your student email
+                4. Follow the reset instructions
+
+            - kind: Question
+              id: question_LRk5y9
+              interruptionPolicy:
+                allowInterruption: true
+
+              variable: init:Topic.EmailHelpful
+              prompt: Did this help you?
+              entity: BooleanPrebuiltEntity
+
+            - kind: ConditionGroup
+              id: conditionGroup_DHWpMy
+              conditions:
+                - id: conditionItem_NgiOlX
+                  condition: =Topic.EmailHelpful = true
+                  actions:
+                    - kind: SendActivity
+                      id: sendActivity_CFV1z7
+                      activity: Great! Glad I could help!
+
+              elseActions:
+                - kind: SendActivity
+                  id: sendActivity_rNxE9x
+                  activity: |-
+                    I'm sorry the instructions didn't help.
+                    I will create a support ticket for you now.
+
+                - kind: Question
+                  id: question_9aEWuO
+                  interruptionPolicy:
+                    allowInterruption: true
+
+                  alwaysPrompt: false
+                  variable: Topic.Name
+                  prompt: Can you write your fullname?
+                  entity:
+                    kind: StringPrebuiltEntity
+                    sensitivityLevel: None
+
+                - kind: Question
+                  id: question_x5wwsP
+                  interruptionPolicy:
+                    allowInterruption: true
+
+                  alwaysPrompt: false
+                  variable: Topic.studentEmail
+                  prompt: Can you write your email?
+                  entity:
+                    kind: EmailPrebuiltEntity
+                    sensitivityLevel: None
+
+                - kind: Question
+                  id: question_1JCnfi
+                  interruptionPolicy:
+                    allowInterruption: true
+
+                  variable: Topic.extraQuet
+                  prompt: Describe your problem in more details
+                  entity:
+                    kind: StringPrebuiltEntity
+                    sensitivityLevel: None
+
+                - kind: InvokeFlowAction
+                  id: invokeFlowAction_de2KJf
+                  input:
+                    binding:
+                      email: =Topic.studentEmail
+                      text: =Topic.Name
+                      text_1: =Topic.extraQuet
+
+                  output: {}
+                  flowId: a1358851-e94b-f111-bec7-7c1e5235f4a5
+
+        - id: conditionItem_MrEVuk
+          condition: =Topic._1Question = 'cr108_AIasistanceforstudents.topic.PasswordReset.main.question_kHoLjV'.'Internet (WiFi)'
+          actions:
+            - kind: SendActivity
+              id: sendActivity_DQuBtV
+              activity: |-
+                To fix WiFi connection:
+                1. Make sure WiFi is turned on
+                2. Select network "HH-Student"
+                3. Enter your student credentials
+                4. If still not working contact IT support
+
+            - kind: Question
+              id: question_zcEKH1
+              interruptionPolicy:
+                allowInterruption: true
+
+              variable: init:Topic.WiFiHelpful
+              prompt: Did this help you?
+              entity: BooleanPrebuiltEntity
+
+            - kind: ConditionGroup
+              id: conditionGroup_MiOczg
+              conditions:
+                - id: conditionItem_09sZTu
+                  condition: =Topic.WiFiHelpful = true
+                  actions:
+                    - kind: SendActivity
+                      id: sendActivity_bEsiOW
+                      activity: Great! Glad I could help!
+
+              elseActions:
+                - kind: SendActivity
+                  id: sendActivity_jrOPDc
+                  activity: |-
+                    I'm sorry the instructions didn't help.
+                    I will create a support ticket for you now.
+
+                - kind: Question
+                  id: question_vNwrTz
+                  interruptionPolicy:
+                    allowInterruption: true
+
+                  alwaysPrompt: false
+                  variable: Topic.Name
+                  prompt: Can you write your fullname?
+                  entity:
+                    kind: StringPrebuiltEntity
+                    sensitivityLevel: None
+
+                - kind: Question
+                  id: question_4klMIS
+                  interruptionPolicy:
+                    allowInterruption: true
+
+                  alwaysPrompt: false
+                  variable: Topic.studentEmail
+                  prompt: Can you write your email?
+                  entity:
+                    kind: StringPrebuiltEntity
+                    sensitivityLevel: None
+
+                - kind: Question
+                  id: question_wBjBet
+                  interruptionPolicy:
+                    allowInterruption: true
+
+                  variable: Topic.extraQuet
+                  prompt: Describe your problem in more details
+                  entity:
+                    kind: StringPrebuiltEntity
+                    sensitivityLevel: None
+
+                - kind: InvokeFlowAction
+                  id: invokeFlowAction_uMKUnR
+                  input:
+                    binding:
+                      email: =Topic.studentEmail
+                      text: =Topic.Name
+                      text_1: =Topic.extraQuet
+
+                  output: {}
+                  flowId: a1358851-e94b-f111-bec7-7c1e5235f4a5
+
+inputType: {}
+outputType: {}

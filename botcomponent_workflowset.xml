@@ -1,0 +1,11 @@
+<botcomponent_workflowset>
+  <botcomponent_workflow botcomponentid.schemaname="cr108_AIasistanceforstudents.topic.DeviceProblem" workflowid.workflowid="a1358851-e94b-f111-bec7-7c1e5235f4a5">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+  <botcomponent_workflow botcomponentid.schemaname="cr108_AIasistanceforstudents.topic.InternetProblem" workflowid.workflowid="a1358851-e94b-f111-bec7-7c1e5235f4a5">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+  <botcomponent_workflow botcomponentid.schemaname="cr108_AIasistanceforstudents.topic.PasswordReset" workflowid.workflowid="a1358851-e94b-f111-bec7-7c1e5235f4a5">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+</botcomponent_workflowset>
