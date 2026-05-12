@@ -21,6 +21,3 @@ Student writes problem
 → Copilot Studio identifies Topic
 → Bot provides step-by-step instructions
 → If not resolved → Power Automate sends email to IT team automatically
-
-## 📸 Screenshots
-(coming soon)
